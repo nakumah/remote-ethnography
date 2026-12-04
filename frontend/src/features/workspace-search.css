@@ -1,0 +1,46 @@
+.workspace-search-host { flex: 1; display: flex; min-width: 0; min-height: 0; overflow: hidden; }
+.workspace-search { flex: 1; display: flex; flex-direction: column; min-width: 0; min-height: 0; background: #f7f8f5; }
+.workspace-search-header { flex: none; padding: 14px 22px; background: white; border-bottom: 1px solid #e6ede7; }
+.workspace-search-header h2 { margin: 0 0 9px; color: #233d30; font-size: 19px; }
+.workspace-search-primary { display: flex; align-items: end; gap: 8px; }
+.workspace-search-query { flex: 1; min-width: 0; }
+.workspace-search-header label { display: block; margin-bottom: 4px; color: #294536; font-size: 11px; font-weight: 700; }
+.workspace-search-header input, .workspace-search-header select { width: 100%; min-width: 0; padding: 8px; font-size: 12px; }
+.workspace-shell .workspace-search-primary button { flex: none; padding: 8px 10px; font-size: 12px; white-space: nowrap; }
+.workspace-search-filters { margin-top: 8px; color: #395c48; font-size: 12px; }
+.workspace-search-filters summary { cursor: pointer; font-weight: 700; }
+.workspace-search-filter-fields { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; max-height: 30dvh; overflow-y: auto; margin-top: 8px; }
+.workspace-search-filter-fields > div { min-width: 0; }
+.workspace-search-body { position: relative; flex: 1; display: flex; min-width: 0; min-height: 0; overflow: hidden; }
+.workspace-search-scroll { flex: 1; min-width: 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 18px 22px; }
+.workspace-search-results { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.workspace-search-card { min-width: 0; }
+.workspace-shell .workspace-search-result-button { display: block; width: 100%; min-width: 0; padding: 14px; border: 1px solid #e2eae1; border-radius: 10px; background: white; color: #20372f; text-align: left; font-weight: 400; }
+.workspace-shell .workspace-search-result-button:hover, .workspace-shell .workspace-search-result-button[aria-pressed="true"] { border-color: #67997c; background: #edf5ee; }
+.workspace-search-card .metadata { margin: 0; overflow-wrap: anywhere; }
+.workspace-search-card .original-text { margin-bottom: 0; }
+.workspace-search-detail { display: flex; flex: 0 0 min(42%, 430px); flex-direction: column; min-width: 250px; min-height: 0; border-left: 1px solid #dfe9e1; background: white; }
+.workspace-search-detail-header { display: flex; justify-content: space-between; align-items: start; gap: 8px; padding: 16px; border-bottom: 1px solid #e6ede7; }
+.workspace-search-detail-header h3 { margin: 0 0 7px; color: #233d30; font-size: 16px; }
+.workspace-search-detail-header .metadata { margin: 3px 0; overflow-wrap: anywhere; }
+.workspace-shell .workspace-search-detail-header button { padding: 6px; }
+.workspace-search-detail-header button svg { margin: 0; }
+.workspace-search-detail-content { flex: 1; min-height: 0; overflow-y: auto; padding: 16px; }
+.workspace-search-detail-content .original-text { margin: 0; }
+.workspace-search-detail-actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px; border-top: 1px solid #e6ede7; }
+.workspace-search-detail-actions p { width: 100%; margin: 0; color: #60766a; font-size: 12px; }
+.workspace-shell .workspace-search-detail-actions button { padding: 8px 10px; font-size: 12px; }
+.workspace-search-footer { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 22px; border-top: 1px solid #e6ede7; background: white; color: #60766a; font-size: 11px; text-align: center; }
+.workspace-shell .workspace-search-footer button { padding: 8px 10px; font-size: 11px; }
+@media (max-width: 1000px) { .workspace-search-filter-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1100px) {
+  .workspace-search-detail { position: absolute; z-index: 2; inset: 0 0 0 auto; width: min(100%, 430px); min-width: 0; box-shadow: -4px 0 12px #20372f22; }
+}
+@media (max-width: 520px) {
+  .workspace-search-header { padding: 10px 12px; }
+  .workspace-search-header h2 { font-size: 16px; }
+  .workspace-search-primary { flex-wrap: wrap; }
+  .workspace-search-query { flex-basis: 100%; }
+  .workspace-search-scroll { padding: 12px; }
+  .workspace-search-footer { padding: 8px 12px; }
+}

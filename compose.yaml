@@ -1,0 +1,37 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      RESEARCH_ETHNOGRAPHY_DATA_DIR: /data
+      RESEARCH_ETHNOGRAPHY_IDLE_TIMEOUT_SECONDS: "${RESEARCH_ETHNOGRAPHY_IDLE_TIMEOUT_SECONDS:-600}"
+      RESEARCH_ETHNOGRAPHY_MAX_SESSION_AGE_SECONDS: "${RESEARCH_ETHNOGRAPHY_MAX_SESSION_AGE_SECONDS:-2592000}"
+      RESEARCH_ETHNOGRAPHY_MEDIA_MAX_BYTES: "${RESEARCH_ETHNOGRAPHY_MEDIA_MAX_BYTES:-262144000}"
+      DEEPL_API_KEY:
+      OPENAI_API_KEY:
+      OPENAI_MODEL:
+    volumes:
+      - research_data:/data
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/api/health', timeout=2)"
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  research_data:
